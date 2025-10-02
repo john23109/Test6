@@ -1,0 +1,36 @@
+-- ServerScriptService: CoinAndXPFarm.lua
+local Players = game:GetService("Players")
+
+-- Settings
+local COINS_PER_TICK = 5
+local XP_PER_TICK = 10
+local FARM_INTERVAL = 3 -- seconds
+
+-- Leaderstats setup
+Players.PlayerAdded:Connect(function(player)
+    -- Leaderstats folder
+    local leaderstats = Instance.new("Folder")
+    leaderstats.Name = "leaderstats"
+    leaderstats.Parent = player
+
+    -- Coins
+    local coins = Instance.new("IntValue")
+    coins.Name = "Coins"
+    coins.Value = 0
+    coins.Parent = leaderstats
+
+    -- XP
+    local xp = Instance.new("IntValue")
+    xp.Name = "XP"
+    xp.Value = 0
+    xp.Parent = leaderstats
+
+    -- Auto farm loop
+    task.spawn(function()
+        while player.Parent do
+            coins.Value += COINS_PER_TICK
+            xp.Value += XP_PER_TICK
+            task.wait(FARM_INTERVAL)
+        end
+    end)
+end)
